@@ -71,14 +71,10 @@ class Coords(CoordsBase):
 
     @staticmethod
     def four_neighbour_directions():
-        for y in [-1, 0, 1]:
-            for x in [-1, 0, 1]:
-                if (y or x) and not (y and x):
-                    yield Coords(y, x)
-        # return [Coords(-1, 0),
-        #         Coords(0, 1),
-        #         Coords(1, 0),
-        #         Coords(0, -1)]
+        return [Coords(-1, 0),
+                Coords(0, 1),
+                Coords(1, 0),
+                Coords(0, -1)]
 
     @staticmethod
     def eight_neighbour_directions():
@@ -275,7 +271,7 @@ class Grid:
         return self.node(coords).value
 
     def row(self, row_index):
-        return ''.join([self.value(Coords(row_index, x)) for x in self.x_range()])
+        return ''.join([str(self.value(Coords(row_index, x))) for x in self.x_range()])
 
     def find_first(self, value) -> Coords:
         for c, v in self.get_all_items():
