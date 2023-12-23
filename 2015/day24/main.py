@@ -44,7 +44,7 @@ def main():
                 s2 = []
             for subset in subsets:
                 subset_copy = subset.copy()
-                subset_copy.add(number)
+                subset_copy.set(number)
                 s2.append(subset_copy)
             subsets_for_sums[s + number] = (l2, s2)
 

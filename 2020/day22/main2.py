@@ -8,7 +8,7 @@ def was_played(used, cards1, cards2):
     if cards in used:
         return True
     else:
-        used.add(cards)
+        used.set(cards)
         return False
 
 

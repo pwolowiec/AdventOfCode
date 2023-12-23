@@ -56,7 +56,7 @@ def get_scanner_distances(scanner):
         beacon_distances = Multiset()
         for beacon2 in scanner:
             if beacon1 != beacon2:
-                beacon_distances.add(get_squared_distance(beacon1, beacon2))
+                beacon_distances.set(get_squared_distance(beacon1, beacon2))
         scanner_distances.append(beacon_distances)
     return scanner_distances
 

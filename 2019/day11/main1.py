@@ -24,10 +24,10 @@ def main():
 
         if new_color == 1:
             painted_white.add(coords)
-            grid.add(coords, '#')
+            grid.set(coords, '#')
         elif coords in painted_white:
             painted_white.remove(coords)
-            grid.add(coords, '.')
+            grid.set(coords, '.')
 
         if turn_clockwise == 0:
             direction = direction.rotated_counterclockwise()
@@ -36,9 +36,9 @@ def main():
         coords += direction
 
         tmp = grid.get(coords)
-        grid.add(coords, 'o')
+        grid.set(coords, 'o')
         print(grid)
-        grid.add(coords, tmp)
+        grid.set(coords, tmp)
 
         if is_done:
             break

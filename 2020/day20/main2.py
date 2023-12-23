@@ -7,7 +7,7 @@ def get_edge_value(edge):
 
 def add_edge_to_set(s, edge):
     edge_value = get_edge_value(edge)
-    s.add(edge_value)
+    s.set(edge_value)
 
 
 def add_edge_and_reverse_to_set(s, edge):

@@ -22,9 +22,9 @@ def main():
             next(runner)
             data = next(runner)[0]
             if data == 0:
-                grid.add(Coords(y, x), '.')
+                grid.set(Coords(y, x), '.')
             else:
-                grid.add(Coords(y, x), '#')
+                grid.set(Coords(y, x), '#')
 
     print(grid)
     print(start.x * 10000 + start.y)

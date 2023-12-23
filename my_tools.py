@@ -57,6 +57,9 @@ class Coords(CoordsBase):
     def __floordiv__(self, other: int):
         return Coords(self.y // other, self.x // other)
 
+    def __mod__(self, other: int):
+        return Coords(self.y % other, self.x % other)
+
     def distance(self):
         return self.y * self.y + self.x * self.x
 
@@ -312,7 +315,7 @@ class AdaptiveGrid:
         self.empty_symbol = empty_symbol
         self.is_pos_y_down = is_pos_y_down
 
-    def add(self, coords, value):
+    def set(self, coords, value):
         self.grid[coords] = value
         self.low = Coords.pairwise_min(self.low, coords)
         self.high = Coords.pairwise_max(self.high, coords)
@@ -327,7 +330,7 @@ class AdaptiveGrid:
         for y in range(self.low.y, self.high.y + 1):
             row = ''
             for x in range(self.low.x, self.high.x + 1):
-                row += self.get(Coords(y, x))
+                row += str(self.get(Coords(y, x)))
             row += '\n'
             if self.is_pos_y_down:
                 s += row
@@ -335,6 +338,11 @@ class AdaptiveGrid:
                 s = row + s
         s += '\n'
         return s
+
+    def all_coords(self):
+        for y in range(self.low.y, self.high.y + 1):
+            for x in range(self.low.x, self.high.x + 1):
+                yield Coords(y, x)
 
 
 def sign(x):

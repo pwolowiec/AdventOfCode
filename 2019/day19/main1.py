@@ -18,9 +18,9 @@ def main():
             data = next(runner)[0]
             total += data
             if data == 0:
-                grid.add(Coords(y, x), '.')
+                grid.set(Coords(y, x), '.')
             else:
-                grid.add(Coords(y, x), '#')
+                grid.set(Coords(y, x), '#')
 
     print(grid)
     print(total)

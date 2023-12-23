@@ -35,7 +35,7 @@ def main():
     while len(queue) > 0:
         (node, small_visited) = queue.pop()
         if node in small_nodes:
-            small_visited.add(node)
+            small_visited.set(node)
         for neighbor in neighbors[node]:
             if neighbor == end_node:
                 total += 1

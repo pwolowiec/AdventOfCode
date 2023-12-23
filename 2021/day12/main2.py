@@ -36,7 +36,7 @@ def main():
     while len(queue) > 0:
         (node, small_visited) = queue.pop()
         if node in small_nodes:
-            small_visited.add(node)
+            small_visited.set(node)
         for neighbor in neighbors[node]:
             if neighbor == end_node:
                 total += 1
@@ -59,7 +59,7 @@ def main():
                 elif neighbor not in small_visited:
                     new_visited = copy(small_visited)
                     if neighbor in small_nodes:
-                        new_visited.add(neighbor)
+                        new_visited.set(neighbor)
                     queue.append((neighbor, new_visited, exception_made))
         total += count
 

@@ -20,7 +20,7 @@ def main():
     }
 
     start = Coords(0, 0)
-    grid.add(start, 'S')
+    grid.set(start, 'S')
     get_to = {start: []}
     get_back = {start: []}
     queue = [(start, neighbour) for neighbour in Coords.four_neighbour_directions()]
@@ -40,7 +40,7 @@ def main():
         tile = next(runner)[0]
 
         new_coords = coords + neighbour
-        grid.add(new_coords, tile_dict[tile])
+        grid.set(new_coords, tile_dict[tile])
         if tile != 0:
             intcode.input_value(directions[-neighbour])
             next(runner)

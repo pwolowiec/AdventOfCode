@@ -3,7 +3,7 @@ from my_tools import *
 
 def add_edge_to_set(s, edge):
     edge = edge.replace('.', '0').replace('#', '1')
-    s.add(int(edge, 2))
+    s.set(int(edge, 2))
 
 
 def add_edge_and_reverse_to_set(s, edge):
