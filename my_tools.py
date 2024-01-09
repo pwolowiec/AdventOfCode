@@ -1,3 +1,4 @@
+import math
 from collections import namedtuple
 from itertools import chain, combinations, count
 
@@ -140,8 +141,11 @@ class Coords3(Coords3Base):
     def __sub__(self, other):
         return Coords3(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __mul__(self, other: int):
+    def __mul__(self, other):
         return Coords3(self.x * other, self.y * other, self.z * other)
+
+    def __truediv__(self, other):
+        return Coords3(self.x / other, self.y / other, self.z / other)
 
     def any_less_than(self, other):
         return self.x < other.x or self.y < other.y or self.z < other.z
@@ -154,6 +158,20 @@ class Coords3(Coords3Base):
 
     def neighbours_26(self):
         return list(map(lambda n: self + n, Coords3.neighbour_directions_26()))
+
+    def dot(self, other):
+        return self.x * other.x + self.y * other.y + self.z * other.z
+
+    def cross(self, other):
+        return Coords3(self.y * other.z - other.y * self.z,
+                       self.z * other.x - other.z * self.x,
+                       self.x * other.y - other.x * self.y)
+
+    def norm2(self):
+        return self.x * self.x + self.y * self.y + self.z * self.z
+
+    def norm(self):
+        math.sqrt(self.norm2())
 
     @staticmethod
     def from_str(s):
