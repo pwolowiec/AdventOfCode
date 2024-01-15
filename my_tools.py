@@ -1,4 +1,5 @@
 import math
+import re
 from collections import namedtuple
 from itertools import chain, combinations, count
 
@@ -9,6 +10,39 @@ CoordsBase = namedtuple('CoordsBase', ['y', 'x'])
 class Coords(CoordsBase):
     y: int
     x: int
+
+    @staticmethod
+    def north():
+        return Coords(-1, 0)
+
+    @staticmethod
+    def east():
+        return Coords(0, 1)
+
+    @staticmethod
+    def south():
+        return Coords(1, 0)
+
+    @staticmethod
+    def west():
+        return Coords(0, -1)
+
+    @staticmethod
+    def from_ULDR(arrow):
+        return {
+            'U': Coords.north(),
+            'R': Coords.east(),
+            'D': Coords.south(),
+            'L': Coords.west()
+        }[arrow]
+
+    def to_ULDR(self):
+        return {
+            Coords.north(): 'U',
+            Coords.east(): 'R',
+            Coords.south(): 'D',
+            Coords.west(): 'L'
+        }[self]
 
     @staticmethod
     def from_arrow(arrow):
@@ -265,6 +299,12 @@ class Grid:
         for coords in self.get_all_coords():
             yield coords, self.value(coords)
 
+    def get_row_values(self, y):
+        return [self.value(Coords(y, x)) for x in self.x_range()]
+
+    def get_column_values(self, x):
+        return [self.value(Coords(y, x)) for y in self.y_range()]
+
     def rotate_counterclockwise(self):
         # doesn't work with border
         old_grid = self.grid
@@ -389,3 +429,7 @@ def fast_pow(base, exponent, mod=None, neutral_element=None):
     if mod is not None:
         x %= mod
     return x * x
+
+
+def extract_numbers(line):
+    return [int(m) for m in re.findall('[0-9]+', line)]
