@@ -346,7 +346,6 @@ class Grid:
         s = ''
         for y in self.y_range():
             s += self.row(y) + '\n'
-        s += '\n'
         return s
 
     def count(self, symbol):
@@ -432,4 +431,8 @@ def fast_pow(base, exponent, mod=None, neutral_element=None):
 
 
 def extract_numbers(line):
-    return [int(m) for m in re.findall('[0-9]+', line)]
+    return [int(m) for m in re.findall('-?[0-9]+', line)]
+
+
+def is_number(x):
+    return x.lstrip("-").isnumeric()
