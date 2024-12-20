@@ -8,7 +8,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
 
     detects = dict()
     for y in range(grid.height):

@@ -82,7 +82,7 @@ def main():
                 x.append((0, n.y, n.x))
         neighbours[coords] = x
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     black_tiles = {(0, coords.y, coords.x) for coords in grid.grid if grid.grid[coords] == '#'}
 
     for _ in range(time):

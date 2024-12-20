@@ -5,7 +5,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    tmp_grid = Grid(lines)
+    tmp_grid = OldGrid(lines)
     grid = AdaptiveGrid('.')
     for coords, value in tmp_grid.get_all_items():
         grid.set(coords, value)

@@ -1,6 +1,6 @@
 import math
 import re
-from collections import namedtuple
+from collections import namedtuple, defaultdict
 from itertools import chain, combinations, count
 
 Coords3Base = namedtuple('Coords3Base', ['x', 'y', 'z'])
@@ -11,56 +11,48 @@ class Coords(CoordsBase):
     y: int
     x: int
 
-    @staticmethod
-    def north():
-        return Coords(-1, 0)
-
-    @staticmethod
-    def east():
-        return Coords(0, 1)
-
-    @staticmethod
-    def south():
-        return Coords(1, 0)
-
-    @staticmethod
-    def west():
-        return Coords(0, -1)
+    north_west: "Coords"
+    north: "Coords"
+    north_east: "Coords"
+    east: "Coords"
+    south_east: "Coords"
+    south: "Coords"
+    south_west: "Coords"
+    west: "Coords"
 
     @staticmethod
     def from_ULDR(arrow):
         return {
-            'U': Coords.north(),
-            'R': Coords.east(),
-            'D': Coords.south(),
-            'L': Coords.west()
+            'U': Coords.north,
+            'R': Coords.east,
+            'D': Coords.south,
+            'L': Coords.west
         }[arrow]
 
     def to_ULDR(self):
         return {
-            Coords.north(): 'U',
-            Coords.east(): 'R',
-            Coords.south(): 'D',
-            Coords.west(): 'L'
+            Coords.north: 'U',
+            Coords.east: 'R',
+            Coords.south: 'D',
+            Coords.west: 'L'
         }[self]
 
     @staticmethod
     def from_arrow(arrow):
         return {
-            '^': Coords(-1, 0),
-            '>': Coords(0, 1),
-            'v': Coords(1, 0),
-            '<': Coords(0, -1)
+            '^': Coords.north,
+            '>': Coords.east,
+            'v': Coords.south,
+            '<': Coords.west
         }[arrow]
 
-    @staticmethod
-    def to_arrow(coords):
+    def to_arrow(self):
         return {
-            Coords(-1, 0): '^',
-            Coords(0, 1): '>',
-            Coords(1, 0): 'v',
-            Coords(0, -1): '<'
-        }[coords]
+            Coords.north: '^',
+            Coords.east: '>',
+            Coords.south: 'v',
+            Coords.west: '<'
+        }[self]
 
     @staticmethod
     def from_pipe(pipe):
@@ -109,15 +101,15 @@ class Coords(CoordsBase):
 
     @staticmethod
     def four_neighbour_directions():
-        return [Coords(-1, 0),
+        return [Coords.north,
                 Coords(0, 1),
                 Coords(1, 0),
                 Coords(0, -1)]
 
     @staticmethod
     def eight_neighbour_directions():
-        return [Coords(-1, -1),
-                Coords(-1, 0),
+        return [Coords.north_west,
+                Coords.north,
                 Coords(-1, 1),
                 Coords(0, -1),
                 Coords(0, 1),
@@ -127,8 +119,8 @@ class Coords(CoordsBase):
 
     @staticmethod
     def nine_neighbour_directions():
-        return [Coords(-1, -1),
-                Coords(-1, 0),
+        return [Coords.north_west,
+                Coords.north,
                 Coords(-1, 1),
                 Coords(0, -1),
                 Coords(0, 0),
@@ -138,11 +130,10 @@ class Coords(CoordsBase):
                 Coords(1, 1)]
 
     def rotated_clockwise(self):
-        return Coords(-self.x, self.y)
+        return Coords(self.x, -self.y)
 
     def rotated_counterclockwise(self):
-        for _ in range(3):
-            return Coords(self.x, -self.y)
+        return Coords(-self.x, self.y)
 
     @staticmethod
     def pairwise_min(a: CoordsBase, b: CoordsBase):
@@ -151,6 +142,26 @@ class Coords(CoordsBase):
     @staticmethod
     def pairwise_max(a: CoordsBase, b: CoordsBase):
         return Coords(max(a.y, b.y), max(a.x, b.x))
+
+    @staticmethod
+    def manhattan_distance(a: CoordsBase, b: CoordsBase):
+        return abs(a.y - b.y) + abs(a.x - b.x)
+
+    def __str__(self):
+        return f'({self.x} {self.y})'
+
+    def __repr__(self):
+        return self.__str__()
+
+
+Coords.north_west = Coords(-1, -1)
+Coords.north = Coords(-1, 0)
+Coords.north_east = Coords(-1, 1)
+Coords.east = Coords(0, 1)
+Coords.south_east = Coords(1, 1)
+Coords.south = Coords(1, 0)
+Coords.south_west = Coords(1, -1)
+Coords.west = Coords(0, -1)
 
 
 class Coords3(Coords3Base):
@@ -237,6 +248,58 @@ def powerset(iterable):
 
 
 class Grid:
+    def __init__(self, lines, default_symbol=''):
+        self.grid = defaultdict(lambda: default_symbol)
+        self.low = Coords(0, 0)
+        self.high = Coords(len(lines), len(lines[0]))
+        for y, x in self.yx_range():
+            self.grid[Coords(y, x)] = lines[y][x]
+
+    def get_all_items(self):
+        for coords in self.get_all_coords():
+            yield coords, self.grid[coords]
+
+    def get_all_coords(self):
+        for y, x in self.yx_range():
+            yield Coords(y, x)
+
+    def yx_range(self):
+        for y in self.y_range():
+            for x in self.x_range():
+                yield y, x
+
+    def y_range(self):
+        return range(self.low.y, self.high.y)
+
+    def x_range(self):
+        return range(self.low.x, self.high.x)
+
+    def __str__(self):
+        s = ''
+        for y in self.y_range():
+            s += self._row_str(y) + '\n'
+        return s
+
+    def _row_str(self, y):
+        return ''.join([str(self.grid[Coords(y, x)]) for x in self.x_range()])
+
+    def __getitem__(self, key):
+        return self.grid[Coords(key[0], key[1])]
+
+    def __setitem__(self, key, value):
+        self.grid[Coords(key[0], key[1])] = value
+
+    def transform_values(self, f):
+        for coords, value in self.get_all_items():
+            self.grid[coords] = f(value)
+
+    def find_first(self, value) -> Coords:
+        for c, v in self.get_all_items():
+            if value == v:
+                return c
+
+
+class OldGrid:
     class Node:
         def __init__(self, grid, coords: Coords, value):
             self.grid = grid
@@ -354,7 +417,7 @@ class Grid:
     def apply_to_all(self, f):
         new_grid = dict()
         for node in self.get_all_nodes():
-            new_grid[node.coords] = Grid.Node(self, node.coords, f(node))
+            new_grid[node.coords] = OldGrid.Node(self, node.coords, f(node))
 
         if self.has_border:
             symbol = self.value(Coords(-1, -1))

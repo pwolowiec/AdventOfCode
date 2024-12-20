@@ -10,7 +10,7 @@ def main():
     # lines, s = get_lines('example3.txt'), '7'
     lines, s = get_lines('input.txt'), '|'
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
 
     starting_coords = grid.find_first('S')
     grid.set_value(starting_coords, s)

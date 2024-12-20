@@ -4,7 +4,7 @@ from my_tools import *
 def main():
     lines = get_lines('input2.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border('.')
 
     print(grid)

@@ -7,7 +7,7 @@ def main():
     # lines = get_lines('example2.txt')  # 72
     lines = get_lines('input2.txt')  # 1818 is too high
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
 
     # print(grid)
 

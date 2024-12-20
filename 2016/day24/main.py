@@ -10,7 +10,7 @@ def main():
     # end = []
     end = ['0']
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
 
     best_times = dict()
 

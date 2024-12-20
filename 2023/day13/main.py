@@ -17,7 +17,7 @@ def part1(blocks):
 
 
 def evaluate(block):
-    return sum(get_reflections(Grid(block)))
+    return sum(get_reflections(OldGrid(block)))
 
 
 def get_reflections(grid):
@@ -49,7 +49,7 @@ def part2(blocks):
 
 
 def evaluate2(block):
-    grid = Grid(block)
+    grid = OldGrid(block)
 
     s1 = set(get_reflections(grid))
 

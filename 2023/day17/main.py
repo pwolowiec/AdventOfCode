@@ -15,7 +15,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.apply_to_all(node_to_int)
     grid.add_border(math.inf)
 

@@ -16,12 +16,12 @@ def main():
     # is_part2 = False
     is_part2 = True
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border(' ')
     if is_part2:
         add_corners(grid)
 
-    def life(node: Grid.Node):
+    def life(node: OldGrid.Node):
         neighbours = sum([1 for n in node.eight_neighbours() if n.value == '#'])
         if neighbours == 3:
             return '#'

@@ -8,7 +8,7 @@ def main():
     width = max(map(len, lines))
     lines = [line.ljust(width, ' ') for line in lines]
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border(' ')
 
     coords = grid.find_first('|')

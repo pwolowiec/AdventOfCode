@@ -5,7 +5,7 @@ def main():
     # lines = get_lines('example.txt')  # 132
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
 
     # print(grid)
 

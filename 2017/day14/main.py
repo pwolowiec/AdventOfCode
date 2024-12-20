@@ -22,7 +22,7 @@ def part1(hashes):
 
 
 def part2(hashes):
-    grid = Grid(hashes)
+    grid = OldGrid(hashes)
     grid.add_border(0)
 
     visited = set()

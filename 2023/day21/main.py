@@ -23,7 +23,7 @@ def main():
 
 
 def part1(lines, steps):
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border('#')
     starting_coords = grid.find_first('S')
     places = set()
@@ -39,7 +39,7 @@ def part1(lines, steps):
 
 
 def part2_naive(lines, steps):
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     size = grid.width
     starting_coords = grid.find_first('S')
     places = set()
@@ -55,7 +55,7 @@ def part2_naive(lines, steps):
 
 
 def part2(lines, steps, full_count):
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border('#')
     size = grid.width
     start_coords = grid.find_first('S')

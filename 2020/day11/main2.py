@@ -3,7 +3,7 @@ from copy import deepcopy
 from my_tools import *
 
 
-class MyGrid(Grid):
+class MyGrid(OldGrid):
     def get_far_neighbours(self, coords: Coords):
         for direction in coords.eight_neighbour_directions():
             neighbour = coords + direction

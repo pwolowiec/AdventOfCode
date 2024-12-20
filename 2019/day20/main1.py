@@ -118,7 +118,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     clean_up_grid(grid)
     grid.add_border('##')
 

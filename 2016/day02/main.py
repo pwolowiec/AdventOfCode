@@ -10,7 +10,7 @@ def main():
 
 
 def part1(lines):
-    grid = Grid(["123",
+    grid = OldGrid(["123",
                  "456",
                  "789"])
     grid.add_border(' ')
@@ -26,7 +26,7 @@ def part1(lines):
 
 
 def part2(lines):
-    grid = Grid(["  1  ",
+    grid = OldGrid(["  1  ",
                  " 234 ",
                  "56789",
                  " ABC ",

@@ -36,7 +36,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     black_tiles = {coords for coords in grid.grid if grid.grid[coords] == '#'}
 
     codes = {encode(black_tiles)}

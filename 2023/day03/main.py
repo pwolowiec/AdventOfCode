@@ -16,7 +16,7 @@ def main():
     # lines = get_lines('example.txt')
     lines = get_lines('input.txt')
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border('.')
 
     print(part1(grid))

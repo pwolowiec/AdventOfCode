@@ -15,7 +15,7 @@ def main():
 
 
 def solve(prefix):
-    grid = Grid(['....'] * 4)
+    grid = OldGrid(['....'] * 4)
     grid.add_border('#')
 
     end = Coords(3, 3)

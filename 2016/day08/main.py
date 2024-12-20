@@ -5,7 +5,7 @@ def main():
     # lines, width, height = get_lines('example.txt'), 7, 3
     lines, width, height = get_lines('input.txt'), 50, 6
 
-    grid = Grid([[0] * width] * height)
+    grid = OldGrid([[0] * width] * height)
 
     for line in lines:
         a, b = extract_numbers(line)

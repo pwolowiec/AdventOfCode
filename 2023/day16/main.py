@@ -5,7 +5,7 @@ def main():
     # lines, start_arrow = get_lines('example.txt'), '>'
     lines, start_arrow = get_lines('input.txt'), 'v'
 
-    grid = Grid(lines)
+    grid = OldGrid(lines)
     grid.add_border('#')
 
     start = (Coords(0, 0), Coords.from_arrow(start_arrow))

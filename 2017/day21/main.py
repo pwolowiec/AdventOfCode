@@ -12,7 +12,7 @@ def main():
     rules = parse_lines(lines)
 
     pattern = get_lines("pattern.txt")
-    grid = Grid(pattern)
+    grid = OldGrid(pattern)
 
     for i in range(no_of_iterations):
         print(f'Iteration {i + 1:2} out of {no_of_iterations}')
@@ -56,13 +56,13 @@ def change_subgrid(rules, subgrid, block_size):
         for _ in range(4):
             s = get_grid_code_string(subgrid, block_size)
             if s in rules:
-                return Grid(rules[s])
+                return OldGrid(rules[s])
             subgrid.rotate_clockwise()
         subgrid.flip_horizontally()
 
 
 def adaptive_grid_to_grid(grid):
-    return Grid(str(grid)[:-2].split('\n'))
+    return OldGrid(str(grid)[:-2].split('\n'))
 
 
 def get_subgrid(grid, start, size):
@@ -72,7 +72,7 @@ def get_subgrid(grid, start, size):
         for x in range(start.x, start.x + size.x):
             s += str(grid.value(Coords(y, x)))
         g.append(s)
-    return Grid(g)
+    return OldGrid(g)
 
 
 def get_grid_code_string(grid, size):

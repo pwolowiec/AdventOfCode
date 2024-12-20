@@ -72,7 +72,7 @@ def can_make_bottom_edges_match(stationary_tile, test_tile):
 
 def find_and_prepare_matching_tile(current_tile, unused_tile_names, tiles):
     for name in unused_tile_names:
-        tile: Grid = tiles[name]
+        tile: OldGrid = tiles[name]
         if can_make_bottom_edges_match(current_tile, tile):
             tile.rotate_clockwise()
             tile.rotate_clockwise()
@@ -166,7 +166,7 @@ def get_super_grid(all_tile_names, tiles, tile_height, tile_width):
                 for x in range(1, tile_width - 1):
                     super_row += tile.grid[Coords(y, x)]
             super_grid_str.insert(0, super_row)
-    super_grid = Grid(super_grid_str)
+    super_grid = OldGrid(super_grid_str)
     return super_grid
 
 
@@ -220,7 +220,7 @@ def get_edges(tiles):
 
 def convert_tiles_to_grids(tiles):
     for name in tiles.keys():
-        tiles[name] = Grid(tiles[name])
+        tiles[name] = OldGrid(tiles[name])
 
 
 if __name__ == '__main__':
